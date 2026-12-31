@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Aperture, Camera, Check, CircleHelp, Download, FlipHorizontal, Grid2X2,
-  Image as ImageIcon, Mic, Monitor, Moon, Settings2, SlidersHorizontal,
-  Sparkles, Sun, Video, VideoOff, X, Zap
+  Image as ImageIcon, Mic, Monitor, Settings2, SlidersHorizontal,
+  Sparkles, Sun, Video, X, Zap
 } from "lucide-react";
 
 type Mode = "photo" | "video";
