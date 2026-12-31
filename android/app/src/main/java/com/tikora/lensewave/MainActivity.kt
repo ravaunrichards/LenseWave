@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
@@ -18,6 +19,7 @@ import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
+import androidx.camera.core.FocusMeteringAction
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.video.FallbackStrategy
@@ -35,6 +37,7 @@ import java.util.Date
 import java.util.Locale
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 
 /**
  * First native Android capture adapter for LenseWave.
@@ -53,6 +56,8 @@ class MainActivity : ComponentActivity() {
     private var torchEnabled = false
     private var flashEnabled = false
     private var zoomSeekBar: SeekBar? = null
+    private var exposureSeekBar: SeekBar? = null
+    private var exposureMinimum = 0
 
     private val cameraPermission = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -92,6 +97,13 @@ class MainActivity : ComponentActivity() {
         previewView = PreviewView(this).apply {
             implementationMode = PreviewView.ImplementationMode.COMPATIBLE
             scaleType = PreviewView.ScaleType.FILL_CENTER
+            setOnTouchListener { view, event ->
+                if (event.action == MotionEvent.ACTION_UP) {
+                    focusAt(event.x, event.y)
+                    view.performClick()
+                }
+                true
+            }
         }
         root.addView(previewView, LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f
@@ -123,6 +135,15 @@ class MainActivity : ComponentActivity() {
             })
         }
         root.addView(zoomSeekBar, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+        ))
+        root.addView(TextView(this).apply {
+            text = "EXPOSURE COMPENSATION  ·  TAP PREVIEW TO FOCUS"
+            textSize = 10f
+            setTextColor(0xFF9BAAC5.toInt())
+        })
+        exposureSeekBar = SeekBar(this)
+        root.addView(exposureSeekBar, LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
         ))
 
@@ -189,6 +210,29 @@ class MainActivity : ComponentActivity() {
         try {
             provider.unbindAll()
             camera = provider.bindToLifecycle(this, selector, preview, imageCapture, videoCapture)
+            val exposureState = camera?.cameraInfo?.exposureState
+            val exposureRange = exposureState?.exposureCompensationRange
+            if (exposureRange != null) {
+                exposureMinimum = exposureRange.lower
+                val exposureMaximum = exposureRange.upper
+                exposureSeekBar?.max = (exposureMaximum - exposureMinimum).coerceAtLeast(0)
+                exposureSeekBar?.progress = (exposureState.exposureCompensationIndex - exposureMinimum)
+                    .coerceIn(0, (exposureMaximum - exposureMinimum).coerceAtLeast(0))
+                exposureSeekBar?.isEnabled = exposureMaximum > exposureMinimum
+                exposureSeekBar?.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                    override fun onProgressChanged(bar: SeekBar?, progress: Int, fromUser: Boolean) {
+                        if (!fromUser) return
+                        val index = exposureMinimum + progress
+                        camera?.cameraControl?.setExposureCompensationIndex(index)?.addListener({
+                            showStatus("Exposure compensation: " + index)
+                        }, ContextCompat.getMainExecutor(this@MainActivity))
+                    }
+                    override fun onStartTrackingTouch(bar: SeekBar?) = Unit
+                    override fun onStopTrackingTouch(bar: SeekBar?) = Unit
+                })
+            } else {
+                exposureSeekBar?.isEnabled = false
+            }
             camera?.cameraInfo?.zoomState?.observe(this) { state ->
                 val range = state.maxZoomRatio - state.minZoomRatio
                 val progress = if (range <= 0f) 0 else
@@ -200,6 +244,17 @@ class MainActivity : ComponentActivity() {
         } catch (error: Exception) {
             showStatus("Unable to start camera: " + error.message)
         }
+    }
+
+    private fun focusAt(x: Float, y: Float) {
+        val activeCamera = camera ?: return
+        val point = previewView.meteringPointFactory.createPoint(x, y)
+        val action = FocusMeteringAction.Builder(point)
+            .setAutoCancelDuration(3, TimeUnit.SECONDS)
+            .build()
+        activeCamera.cameraControl.startFocusAndMetering(action).addListener({
+            showStatus("Tap-to-focus completed.")
+        }, ContextCompat.getMainExecutor(this))
     }
 
     private fun takePhoto() {
