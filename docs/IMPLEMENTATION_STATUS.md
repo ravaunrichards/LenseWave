@@ -2,39 +2,43 @@
 
 Last updated: 2026-12-31
 
-## Implemented in the premium web camera studio branch
+## Implemented in the premium web camera studio
 
-- Standalone React/Vite camera studio with a full-screen responsive capture workspace.
-- Embedded component contract for TIKORA: embedded, onClose and canonical profile props.
-- Browser camera permission handling and camera-device selection/switching.
+- Standalone React/Vite camera studio with responsive full-screen capture workspace.
+- TIKORA embedding contract with embedded mode, close callback and canonical profile props.
+- Browser camera permission handling and device selection/switching.
 - Device-aware capture requests for 720p, 1080p, 1440p and 4K target formats; actual negotiated quality remains hardware/browser dependent.
 - Photo capture with aspect-ratio crop, mirror and composited colour adjustments.
-- Video recording through a canvas-composited stream, so selected filters and image adjustments are included in recorded output.
+- Video recording through a canvas-composited stream, including selected filters and image adjustments.
 - Optional microphone audio, requested only when recording with audio enabled.
-- Original LenseWave colour-look catalog and live brightness/contrast/saturation controls.
+- Original LenseWave colour looks and live brightness/contrast/saturation controls.
 - Photo timer, framing grid, horizon guide, mirror, torch attempt and camera switching.
-- Capability detection for browser-exposed zoom, torch and exposure-related controls; unsupported controls are identified instead of being represented as hardware-supported.
-- Creator teleprompter overlay with editable script.
-- Photo Lab import, non-destructive brightness/contrast/saturation adjustments and edited-copy export.
-- In-session media library for recent captures and imports.
+- Capability detection for browser-exposed zoom, torch and exposure-related controls.
+- Creator teleprompter, basic non-destructive Photo Lab and in-session media library.
 - Original responsive premium visual system.
 
-## Current branch limitations and release blockers
+## Implemented in the native Android foundation
 
-This branch is a substantially expanded browser camera implementation, not yet the complete cross-platform camera product.
+- Native Android app target under `android/`, using CameraX 1.4.1.
+- Lifecycle-bound live camera preview and front/rear camera switching.
+- Still photo capture to Pictures/LenseWave.
+- Video recording to Movies/LenseWave with FHD target and quality fallback.
+- On-demand microphone permission, with silent recording fallback.
+- Device-supported photo flash, torch and CameraX zoom controls.
 
-- Native Android CameraX / Camera2 and iOS AVFoundation capture adapters are not implemented.
-- RAW/DNG, true manual ISO/shutter/focus, focus peaking, zebra, histogram, optical lens switching and guaranteed 4K are not implemented.
-- Browser device capabilities vary. 4K is a request target, not a guarantee.
-- The current Portrait mode is a capture preset/entry point, not a depth-segmented portrait engine.
-- Face landmarks, real-time face tracking, skin retouch, virtual makeup, hairstyle try-on, body retouch and tracked AR accessories need original licensed model/runtime integration.
-- Background segmentation/replacement, AI object removal, restoration, upscaling, generative fill, text-to-image and image-to-video need licensed provider/model adapters and server-side credentials.
-- Video Lab timeline editing, captions, transitions, keyframes, LUT import and advanced audio mixing are not implemented.
-- The browser session library is in-memory only; persistent encrypted media library, cloud sync and project versioning are not implemented.
-- Virtual-camera output, desktop capture, multi-camera composition and TIKORA Live/MeetWave camera-effect integration are not yet connected.
-- TIKORA SSO route, shared profile, Admin Centre controls, entitlement checks and integrated release must pass the TIKORA CI and deployment gates before being called complete.
-- Physical-device, thermal, battery, privacy, accessibility and cross-browser tests remain required.
+## Remaining product and release gaps
 
-## Acceptance policy
+- Android Camera2 interop for manual ISO, shutter speed, focus distance, white balance, exposure compensation and sensor capability discovery.
+- RAW/DNG, validated multi-lens selection, high-frame-rate and device-supported HDR/night/portrait capture.
+- Native GPU effects pipeline, face landmarks/tracking, beauty retouch, virtual makeup, AR accessories and background segmentation.
+- iOS AVFoundation capture adapter.
+- Video timeline editor, captions, transitions, keyframes, LUTs and advanced audio mixing.
+- AI restoration, upscaling, object removal, generative fill and image/video generation through licensed server-side provider adapters.
+- Persistent encrypted media library, cloud sync and project versioning.
+- Virtual-camera output, desktop capture, multi-camera composition and TIKORA Live/MeetWave camera-effect integration.
+- TIKORA SSO route, shared profile, Admin Centre controls and server-authoritative entitlements.
+- Physical-device, thermal, battery, privacy, accessibility and cross-browser testing.
 
-A UI control is not evidence that the underlying capability exists. Every hardware, AI, native and cloud feature must be marked by its actual implementation, provider/license, supported platform, automated tests and physical-device evidence. Do not claim parity with YouCam until each feature has been independently implemented and verified.
+## Release policy
+
+A UI control is not proof that a capability exists. Hardware features must be queried at runtime and verified on physical devices. AI features require provider/model licensing, user consent, quota and retention controls. TIKORA integration must reuse the approved shared identity and streaming infrastructure and pass the TIKORA release gates. Do not claim YouCam parity until every feature is implemented and independently verified.
