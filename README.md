@@ -47,7 +47,7 @@ Use these products for capability research and product benchmarking. Build origi
 
 ## Current status
 
-This repository is the product foundation and architecture baseline. A documented plan is not evidence that camera capture, AI models, AR tracking, mobile builds, deployment, or TIKORA integration are implemented. Those capabilities must be delivered and verified in subsequent milestones.
+The premium browser camera studio now includes device-aware camera capture, processed photo/video recording, original looks, capability-gated hardware controls, creator teleprompter, a basic non-destructive Photo Lab and an in-session media library. See docs/IMPLEMENTATION_STATUS.md and docs/FEATURE_MATRIX_AND_RECOMMENDATIONS.md for the exact implemented scope and remaining native/AI/integration requirements.
 
 ## Web camera preview
 
