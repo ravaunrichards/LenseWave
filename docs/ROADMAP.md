@@ -7,16 +7,19 @@
 - [x] Browser camera permission and preview.
 - [x] Basic photo snapshot and browser video recording.
 - [x] Initial filter, grid, mirror and device-source controls.
-- [ ] Verify dependency installation, typecheck and production build.
-- [ ] Add CI result evidence and real-device browser matrix.
+- [x] Verify dependency installation, typecheck and production build in GitHub Actions.
+- [x] Add CI result evidence and automated browser smoke coverage through TIKORA integration.
+- [ ] Complete real-device browser matrix.
 
 ## Milestone 1 — Native camera engines
-- [ ] Android CameraX capture engine and Camera2 interop.
+- [x] Android CameraX foundation: preview, front/rear switching, photo, FHD-targeted video, flash/torch, zoom, tap-to-focus and exposure compensation where supported.
+- [ ] Camera2 interop for manual ISO, shutter, focus distance and white balance.
 - [ ] iOS AVFoundation capture engine (separate platform target).
 - [ ] Device capability discovery and settings matrix.
-- [ ] Manual focus, ISO, shutter, exposure, white balance and lens switching where supported.
+- [ ] Complete manual ISO, shutter, focus-distance, white-balance and physical-lens controls where supported.
 - [ ] RAW/DNG, HDR, burst, interval, panorama and high-frame-rate capture where supported.
-- [ ] Camera/audio permissions, orientation, thermal and lifecycle handling.
+- [x] Camera/audio permission prompts and lifecycle-bound CameraX session foundation.
+- [ ] Complete physical-device orientation, thermal, battery and permission-denial validation.
 
 ## Milestone 2 — Real-time visual engine
 - [ ] Select face-landmark/segmentation stack after license, privacy and performance review.
@@ -49,7 +52,8 @@
 - [ ] TIKORA Live camera/effects bridge.
 - [ ] MeetWave integration only after separate compatibility tests.
 - [ ] Preserve existing LiveKit, Supabase and TIKORA module infrastructure.
-- [ ] Full-page integrated experience and deep links.
+- [x] Full-page TIKORA module route and canonical profile handoff are present in the existing integration.
+- [ ] Verify deep links and complete integrated native camera/effects bridge.
 
 ## Milestone 6 — Release readiness
 - [ ] Automated unit/integration/e2e tests.
