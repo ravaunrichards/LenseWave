@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.yarn/
+vendor/
+
+# Build output
+dist/
+build/
+out/
+.next/
+.expo/
+coverage/
+*.tsbuildinfo
+
+# Native build output
+android/.gradle/
+android/app/build/
+ios/Pods/
+ios/build/
+*.xcarchive
+*.ipa
+*.apk
+*.aab
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.p8
+*.mobileprovision
+secrets/
+credentials/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+.cache/
+
+# Media and generated assets (commit only approved, optimized source assets)
+*.tmp
+*.part
