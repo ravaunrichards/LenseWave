@@ -54,6 +54,11 @@ export default function App() {
   const startCamera = useCallback(async (selectedId?: string) => {
     setError("");
     stopCamera();
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setError("Camera access requires a supported browser and a secure HTTPS or localhost context.");
+      setStatus("Camera unavailable");
+      return;
+    }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: false,
