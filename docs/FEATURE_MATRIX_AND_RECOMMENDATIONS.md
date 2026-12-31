@@ -17,10 +17,14 @@ This matrix compares LenseWave's independent product scope with capability famil
 | Creator tools | Teleprompter, audio opt-in, framing presets | No virtual camera output |
 | Media library | Recent session captures and imported files | In-memory session library; no durable storage |
 
+## Implemented native Android foundation
+
+The Android CameraX target now includes lifecycle-bound preview, rear/front switching, still photo capture, FHD-targeted video recording with quality fallback, microphone permission on demand, flash/torch and zoom where supported, tap-to-focus/metering and exposure compensation where the device reports a supported range. GitHub Actions verifies the Android debug build; physical-device validation is still required.
+
 ## Professional camera features to build next
 
 ### Native capture engine
-- Android CameraX with Camera2 interop and iOS AVFoundation.
+- Extend Android CameraX with Camera2 interop and add the iOS AVFoundation capture adapter.
 - Manual focus, focus lock, ISO, shutter, exposure compensation, white balance and metering where hardware supports them.
 - RAW/DNG capture, HDR, night mode, burst, intervalometer, panorama and slow motion where supported.
 - Lens selection (ultra-wide, wide, telephoto, macro), optical zoom, stabilization and high-frame-rate capture.
