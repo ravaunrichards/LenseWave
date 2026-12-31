@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  Aperture, Camera, Check, CircleHelp, Download, FlipHorizontal, Grid2X2,
+  Aperture, Camera, Check, CircleHelp, FlipHorizontal, Grid2X2,
   Image as ImageIcon, Mic, Monitor, Settings2, SlidersHorizontal,
   Sparkles, Sun, Video, X, Zap
 } from "lucide-react";
