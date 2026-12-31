@@ -23,7 +23,8 @@ Last updated: 2026-12-31
 - RAW/DNG, manual focus, ISO/shutter, advanced HDR, 4K guarantees, stabilization, multi-camera, external virtual camera and hardware-level camera controls are not implemented.
 - No Android CameraX or iOS AVFoundation app exists yet.
 - No AI provider, AR landmark tracker, segmentation model, 3D effect renderer, backend, auth, admin panel, cloud deployment or TIKORA bridge has been connected.
-- Web build/typecheck and physical-device tests have not yet been run in this environment.
+- A GitHub Actions typecheck/build workflow has been added. The first runs failed during Node setup because npm cache was configured before a lockfile existed; the cache setting was removed. The corrected workflow run is queued and has not yet produced a pass/fail result.
+- Web build/typecheck and physical-device tests have not yet passed in this environment.
 
 ## Next required milestones
 
