@@ -47,11 +47,11 @@ Use these products for capability research and product benchmarking. Build origi
 
 ## Current status
 
-The premium browser camera studio now includes device-aware camera capture, processed photo/video recording, original looks, capability-gated hardware controls, creator teleprompter, a basic non-destructive Photo Lab and an in-session media library. See docs/IMPLEMENTATION_STATUS.md and docs/FEATURE_MATRIX_AND_RECOMMENDATIONS.md for the exact implemented scope and remaining native/AI/integration requirements.
+The premium browser camera studio includes device-aware camera capture, processed photo/video recording, original looks, capability-gated hardware controls, creator teleprompter, a basic non-destructive Photo Lab and an in-session media library. The native Android target adds CameraX preview, photo/video capture, front/rear switching, zoom, tap-to-focus, exposure compensation, flash and torch where supported. See docs/IMPLEMENTATION_STATUS.md and docs/FEATURE_MATRIX_AND_RECOMMENDATIONS.md for the exact implemented scope and remaining native/AI/integration requirements.
 
 ## Web camera preview
 
-The repository includes an early Vite/React browser camera MVP. Run `npm install` and `npm run dev` to start it locally. It supports browser camera preview, camera selection, photo snapshots, browser video recording, basic preview filters and simple controls. It is not yet a native camera engine or the finished premium product. See [implementation status](docs/IMPLEMENTATION_STATUS.md) before treating any capability as complete.
+The repository includes a Vite/React browser studio and a native Android CameraX application target. Run `npm install` and `npm run dev` to start the web studio locally. The Android target can be built with `gradle -p android assembleDebug` using JDK 17 and Android SDK Platform 35. These are foundational capture implementations, not the finished premium product: full Camera2 manual sensor controls, RAW/DNG, iOS AVFoundation, AI beauty/AR, advanced editing and integrated live effects remain unimplemented. See [implementation status](docs/IMPLEMENTATION_STATUS.md) before treating any capability as complete.
 
 See:
 - [YouCam source inventory](docs/YOUCAM_SOURCE_INVENTORY.md)
