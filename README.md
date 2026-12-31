@@ -49,7 +49,13 @@ Use these products for capability research and product benchmarking. Build origi
 
 This repository is the product foundation and architecture baseline. A documented plan is not evidence that camera capture, AI models, AR tracking, mobile builds, deployment, or TIKORA integration are implemented. Those capabilities must be delivered and verified in subsequent milestones.
 
+## Web camera preview
+
+The repository includes an early Vite/React browser camera MVP. Run `npm install` and `npm run dev` to start it locally. It supports browser camera preview, camera selection, photo snapshots, browser video recording, basic preview filters and simple controls. It is not yet a native camera engine or the finished premium product. See [implementation status](docs/IMPLEMENTATION_STATUS.md) before treating any capability as complete.
+
 See:
+- [YouCam source inventory](docs/YOUCAM_SOURCE_INVENTORY.md)
+- [Delivery roadmap](docs/ROADMAP.md)
 - [Product blueprint](docs/PRODUCT_BLUEPRINT.md)
 - [Technical architecture](docs/TECHNICAL_ARCHITECTURE.md)
 - [TIKORA integration](docs/TIKORA_INTEGRATION.md)
