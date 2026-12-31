@@ -223,8 +223,14 @@ class MainActivity : ComponentActivity() {
                     override fun onProgressChanged(bar: SeekBar?, progress: Int, fromUser: Boolean) {
                         if (!fromUser) return
                         val index = exposureMinimum + progress
-                        camera?.cameraControl?.setExposureCompensationIndex(index)?.addListener({
-                            showStatus("Exposure compensation: " + index)
+                        val exposureFuture = camera?.cameraControl?.setExposureCompensationIndex(index) ?: return
+                        exposureFuture.addListener({
+                            try {
+                                exposureFuture.get()
+                                showStatus("Exposure compensation: " + index)
+                            } catch (error: Exception) {
+                                showStatus("Exposure adjustment unavailable: " + error.message)
+                            }
                         }, ContextCompat.getMainExecutor(this@MainActivity))
                     }
                     override fun onStartTrackingTouch(bar: SeekBar?) = Unit
@@ -252,8 +258,18 @@ class MainActivity : ComponentActivity() {
         val action = FocusMeteringAction.Builder(point)
             .setAutoCancelDuration(3, TimeUnit.SECONDS)
             .build()
-        activeCamera.cameraControl.startFocusAndMetering(action).addListener({
-            showStatus("Tap-to-focus completed.")
+        if (!activeCamera.cameraInfo.isFocusMeteringSupported(action)) {
+            showStatus("Tap-to-focus is not supported by this camera.")
+            return
+        }
+        val focusFuture = activeCamera.cameraControl.startFocusAndMetering(action)
+        focusFuture.addListener({
+            try {
+                val result = focusFuture.get()
+                showStatus(if (result.isFocusSuccessful) "Focus locked." else "Focus did not lock; try another point.")
+            } catch (error: Exception) {
+                showStatus("Focus unavailable: " + error.message)
+            }
         }, ContextCompat.getMainExecutor(this))
     }
 
