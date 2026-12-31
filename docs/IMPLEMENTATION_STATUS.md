@@ -24,7 +24,7 @@ Last updated: 2026-12-31
 - Still photo capture to Pictures/LenseWave.
 - Video recording to Movies/LenseWave with FHD target and quality fallback.
 - On-demand microphone permission, with silent recording fallback.
-- Device-supported photo flash, torch and CameraX zoom controls.
+- Device-supported photo flash, torch and CameraX zoom controls.\n- Tap-to-focus/metering and exposure compensation when supported by the active camera.
 
 ## Remaining product and release gaps
 
